@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FutsalBook – Pemesanan Lapangan Futsal</title>
+<style>
+:root{--bg:#f3f5ef;--ink:#14231d;--muted:#5a6a62;--card:#ffffff;--line:#dce3d9;--g9:#0e2a22;--g7:#1f4a3c;--lime:#c8f03c;--limed:#a5c82a;--red:#b83227;--amber:#a86b00;--blue:#25619f;--ok:#1d7a3e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.1rem}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{background:var(--g9);color:#f3f2e9;position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:16px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:.5px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--lime)}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{padding:6px 10px;border-radius:8px;text-decoration:none;font-size:.95rem;color:#c9ddd3}
+nav a:hover{background:#1b3d33}
+nav a.on{background:var(--lime);color:var(--g9);font-weight:700}
+.who{font-size:.85rem;color:#b9cfc5;display:flex;gap:10px;align-items:center}
+main{padding:24px 0 56px;min-height:70vh}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.hero{background:var(--g9);color:#f3f2e9;border-radius:18px;padding:36px 24px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero p{color:#b9cfc5;max-width:560px}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border:6px solid #1f4a3c;border-radius:50%}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--g7);color:#fff;text-decoration:none}
+.btn:hover{filter:brightness(1.12)}
+.btn.lime{background:var(--lime);color:var(--g9)}
+.btn.ghost{background:transparent;color:var(--g7);border:1.5px solid var(--g7)}
+.btn.red{background:var(--red)}
+.btn.sm{padding:6px 10px;font-size:.88rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #c5cfc1;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid #7aa300;outline-offset:1px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef2ea;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tw table td input,.tw table td select{padding:6px 8px;min-width:90px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.b-Menunggu-Pembayaran{background:#fdf0d0;color:#7a4b00}
+.b-Menunggu-Verifikasi{background:#dcebfb;color:#1b4f84}
+.b-Terkonfirmasi{background:#d5f0de;color:#14612f}
+.b-Ditolak,.b-Dibatalkan{background:#f9dcd9;color:#8f261c}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;padding:0;list-style:none}
+.steps li{padding:6px 12px;border-radius:999px;background:#e5eadf;font-size:.85rem;color:var(--muted);font-weight:600}
+.steps li.on{background:var(--g7);color:#fff}
+.steps li.done{background:#cfe6a0;color:var(--g9)}
+.slots{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.slot{border:1.5px solid var(--limed);border-radius:10px;padding:8px 6px;text-align:center;font-weight:700;font-size:.9rem;background:#f4fadc;cursor:pointer;color:var(--g9)}
+.slot.x{background:#eceeea;border-color:#d2d7ce;color:#8a958e;cursor:not-allowed;font-weight:600}
+.slot.x small{display:block;font-weight:500;font-size:.72rem}
+.alert{border-radius:10px;padding:10px 14px;margin:12px 0;font-size:.93rem}
+.alert.err{background:#fbe3e0;color:#7d1f16;border:1px solid #efb7b1}
+.alert.ok{background:#dff3e5;color:#14502a;border:1px solid #a9d9b9}
+.alert.info{background:#e3eefa;color:#173f6b;border:1px solid #b2cde9}
+.stat b{display:block;font-size:1.8rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.88rem}
+.price{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:4px 0;font-size:.93rem}
+.tag{font-size:.75rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--limed);background:var(--g9);padding:3px 8px;border-radius:6px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;font-size:.95rem}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.proof{max-width:100%;max-height:340px;border-radius:10px;border:1px solid var(--line)}
+.overlay{position:fixed;inset:0;background:rgba(14,42,34,.6);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto}
+.modal{background:#fff;border-radius:16px;max-width:600px;width:100%;padding:22px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--g9);color:#fff;padding:10px 18px;border-radius:10px;z-index:99;font-size:.93rem;max-width:90vw}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:.85rem}
+footer button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:560px){h1{font-size:1.6rem}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+@media print{header.top,footer,.noprint,.toast{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap" id="topbar"></div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">FutsalBook · sistem pemesanan lapangan Futsal Mustang (Kelompok 5) terhubung MySQL via API. <button data-action="reset">Muat ulang data server</button></div></footer>
+<div id="modal-root"></div>
+
+<script>
+"use strict";
+/* ========= Penyimpanan (tabel: users, lapangan, booking, pembayaran, blokir via api.php) ========= */
+const SESSION_KEY = "futsalbook_session_v1";
+const API_URL = "api.php";
+const BLOCKING = ["Menunggu Pembayaran", "Menunggu Verifikasi", "Terkonfirmasi"];
+const HOLD_MENIT = 30;
+const DP_PERSEN = 0.5;
+const REKENING = "BCA 1234567890 a.n. Futsal Mustang (contoh)";
+let db = null;
+
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const todayStr = () => ymd(new Date());
+const dow = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).getDay(); };
+const hh = h => pad(h) + ":00";
+const hnum = s => parseInt(s.slice(0, 2), 10);
+const fmtDate = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); };
+const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cls = s => String(s).replace(/\s+/g, "-");
+
+async function sha(text) {
+  try {
+    if (window.crypto && crypto.subtle) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+  } catch (e) {}
+  let h = 5381; for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) >>> 0;
+  return "x" + h.toString(16);
+}
+const hashPw = (email, pw) => sha("futsalbook:" + email.toLowerCase() + ":" + pw);
+
+function getSavedSession() {
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { return null; }
+}
+function setSavedSession(val) {
+  try { localStorage.setItem(SESSION_KEY, JSON.stringify(val)); } catch (e) {}
+}
+
+function recalcSeq() {
+  if (!db) return;
+  const maxId = arr => (arr || []).reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+  db.seq = {
+    user: maxId(db.users),
+    lap: maxId(db.lapangan),
+    booking: maxId(db.booking),
+    bayar: maxId(db.pembayaran),
+    blokir: maxId(db.blokir)
+  };
+}
+
+async function persist() {
+  if (!db) return;
+  setSavedSession(db.session);
+  try {
+    const res = await fetch(API_URL + "?action=sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(db)
+    });
+    const out = await res.json();
+    if (!out.ok) {
+      toast("Gagal menyimpan ke database: " + (out.error || "kesalahan server"));
+    }
+  } catch (e) {
+    toast("Tidak dapat terhubung ke api.php. Cek konfigurasi database di config.php.");
+  }
+}
+
+async function init() {
+  const savedSession = getSavedSession();
+  try {
+    const res = await fetch(API_URL + "?action=state", { cache: "no-store" });
+    const data = await res.json();
+    if (data && data.ok) {
+      db = {
+        seq: { user: 2, lap: 5, booking: 1, bayar: 1, blokir: 1 },
+        session: savedSession,
+        users: data.users || [],
+        lapangan: data.lapangan || [],
+        booking: data.booking || [],
+        pembayaran: data.pembayaran || [],
+        blokir: data.blokir || []
+      };
+      recalcSeq();
+      return;
+    }
+    throw new Error(data && data.error ? data.error : "Respon API tidak valid");
+  } catch (e) {
+    db = {
+      seq: { user: 2, lap: 5, booking: 1, bayar: 1, blokir: 1 },
+      session: null,
+      users: [],
+      lapangan: [],
+      booking: [],
+      pembayaran: [],
+      blokir: []
+    };
+    toast("Gagal memuat data dari MySQL (api.php). Pastikan database & config.php sudah diatur.");
+  }
+}
+
+/* ========= Logika jadwal ========= */
+function expireHolds() {
+  if (!db || !Array.isArray(db.booking)) return;
+  let changed = false;
+  db.booking.forEach(b => {
+    if (b.status === "Menunggu Pembayaran" && Date.now() > Number(b.batas_bayar)) {
+      b.status = "Dibatalkan";
+      b.catatan_admin = "Batas waktu pembayaran habis";
+      changed = true;
+    }
+  });
+  if (changed) persist();
+}
+const lap = id => db.lapangan.find(l => Number(l.id) === Number(id));
+const user = id => db.users.find(u => Number(u.id) === Number(id));
+const me = () => (db && db.session ? user(db.session) : null);
+const bayarOf = bid => db.pembayaran.find(p => Number(p.booking_id) === Number(bid));
+const tarifFor = (l, tgl) => { const d = dow(tgl); return d === 0 ? Number(l.tarif.minggu) : d === 6 ? Number(l.tarif.sabtu) : Number(l.tarif.biasa); };
+const hariLabel = tgl => { const d = dow(tgl); return d === 0 ? "Minggu" : d === 6 ? "Sabtu" : "Hari biasa"; };
+
+function slotState(l, tgl, h, excludeId, ignorePast) {
+  if (!l.aktif) return "nonaktif";
+  if (h < Number(l.buka) || h >= Number(l.tutup)) return "tutup";
+  if (!ignorePast) {
+    const now = new Date();
+    if (tgl < todayStr() || (tgl === todayStr() && h <= now.getHours())) return "lewat";
+  }
+  if (db.blokir.some(k => Number(k.lapangan_id) === Number(l.id) && k.tanggal === tgl && h >= hnum(k.mulai) && h < hnum(k.selesai))) return "ditutup";
+  if (db.booking.some(b => Number(b.id) !== Number(excludeId) && Number(b.lapangan_id) === Number(l.id) && b.tanggal === tgl && BLOCKING.includes(b.status) && h >= hnum(b.jam_mulai) && h < hnum(b.jam_selesai))) return "terisi";
+  return "tersedia";
+}
+function rangeFree(l, tgl, start, dur, excludeId, ignorePast) {
+  for (let h = start; h < start + dur; h++) if (slotState(l, tgl, h, excludeId, ignorePast) !== "tersedia") return false;
+  return true;
+}
+function freeStarts(l, tgl, dur) {
+  const out = [];
+  for (let h = Number(l.buka); h + dur <= Number(l.tutup); h++) if (rangeFree(l, tgl, h, dur)) out.push(h);
+  return out;
+}
+/* Aturan booking: tanggal tidak lampau, maks 60 hari, durasi 1-3 jam, dalam jam operasional */
+function cekAturan(b) {
+  const err = [];
+  const l = lap(b.lapanganId);
+  if (!l) err.push("Pilih lapangan terlebih dahulu.");
+  if (!b.tanggal) err.push("Tanggal wajib diisi.");
+  if (!b.mulai) err.push("Jam mulai wajib dipilih.");
+  if (err.length) return err;
+  const max = new Date(); max.setDate(max.getDate() + 60);
+  if (b.tanggal < todayStr()) err.push("Tanggal tidak boleh sudah lewat.");
+  if (b.tanggal > ymd(max)) err.push("Pemesanan maksimal 60 hari ke depan.");
+  if (b.durasi < 1 || b.durasi > 3) err.push("Durasi sewa 1 sampai 3 jam.");
+  if (b.mulai < Number(l.buka) || b.mulai + b.durasi > Number(l.tutup)) err.push("Waktu di luar jam operasional (" + hh(Number(l.buka)) + " - " + hh(Number(l.tutup)) + ").");
+  if (b.tanggal === todayStr() && b.mulai <= new Date().getHours()) err.push("Jam mulai sudah lewat untuk hari ini.");
+  return err;
+}
+
+/* ========= UI helpers ========= */
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3400);
+}
+const badge = s => '<span class="badge b-' + cls(s) + '">' + esc(s) + "</span>";
+const go = h => { location.hash = h; };
+
+let bk = null; // state wizard booking
+function newBk(pre) {
+  const first = db.lapangan.find(l => l.aktif);
+  const l = pre && pre.lap ? lap(pre.lap) : first;
+  return { stage: "pilih", jenis: l ? l.jenis : "Futsal", lapanganId: l ? l.id : null, tanggal: (pre && pre.tgl) || todayStr(), mulai: pre && pre.jam ? Number(pre.jam) : null, durasi: 1, errors: [], alt: null, bookingId: null, preview: null, nama: "", hp: "", catatan: "" };
+}
+let adminModal = null, bukaTanggal = null, bukaLap = null, filterStatus = "Semua", bulan = null;
+
+/* ========= Router ========= */
+function route() {
+  const raw = location.hash.replace(/^#/, "") || "/";
+  const [path, qs] = raw.split("?");
+  return { path, q: Object.fromEntries(new URLSearchParams(qs || "")) };
+}
+function render() {
+  if (!db) return;
+  expireHolds();
+  const r = route(); const u = me();
+  let page;
+  if (r.path.startsWith("/admin") && !(u && u.role === "admin")) { page = u ? "<div class='alert err'>Halaman ini khusus admin.</div>" : (go("/login?next=" + encodeURIComponent(raw())), ""); }
+  else if (["/booking", "/riwayat"].includes(r.path) && !u) { go("/login?next=" + encodeURIComponent("/" + r.path.slice(1) + (location.hash.includes("?") ? "?" + location.hash.split("?")[1] : ""))); return; }
+  else if (["/booking", "/riwayat"].includes(r.path) && u.role === "admin") page = "<div class='alert info'>Akun admin mengelola data di menu Admin. Gunakan akun pelanggan untuk memesan.</div>";
+  else {
+    switch (r.path) {
+      case "/": page = pgBeranda(); break;
+      case "/lapangan": page = pgLapangan(); break;
+      case "/jadwal": page = pgJadwal(r.q); break;
+      case "/login": page = pgLogin(r.q, false); break;
+      case "/daftar": page = pgLogin(r.q, true); break;
+      case "/booking": page = pgBooking(r.q); break;
+      case "/riwayat": page = pgRiwayat(); break;
+      case "/admin": page = pgAdminHome(); break;
+      case "/admin/lapangan": page = pgAdminLapangan(); break;
+      case "/admin/harga": page = pgAdminHarga(); break;
+      case "/admin/jadwal": page = pgAdminJadwal(); break;
+      case "/admin/booking": page = pgAdminBooking(); break;
+      case "/admin/laporan": page = pgAdminLaporan(); break;
+      default: page = "<div class='card'><h2>Halaman tidak ditemukan</h2><a class='btn' href='#/'>Ke beranda</a></div>";
+    }
+  }
+  function raw() { return location.hash.replace(/^#/, "") || "/"; }
+  document.getElementById("app").innerHTML = page;
+  renderTop(r.path);
+  renderModal();
+  document.title = "FutsalBook – Pemesanan Lapangan Futsal";
+}
+function renderTop(path) {
+  const u = me();
+  const link = (h, t) => '<a href="#' + h + '" class="' + (path === h ? "on" : "") + '">' + t + "</a>";
+  let links = link("/", "Beranda") + link("/lapangan", "Lapangan") + link("/jadwal", "Cek Jadwal");
+  if (u && u.role === "pelanggan") links += link("/booking", "Booking") + link("/riwayat", "Riwayat");
+  if (u && u.role === "admin") links += link("/admin", "Dashboard") + link("/admin/lapangan", "Lapangan") + link("/admin/harga", "Harga") + link("/admin/jadwal", "Jadwal") + link("/admin/booking", "Booking") + link("/admin/laporan", "Laporan");
+  const right = u ? '<span class="who">' + esc(u.nama) + ' · ' + esc(u.role) + ' <button class="btn sm ghost" style="color:#fff;border-color:#4d7a69" data-action="logout">Keluar</button></span>'
+    : '<span class="who"><a class="btn sm lime" href="#/login">Masuk</a> <a class="btn sm ghost" style="color:#fff;border-color:#4d7a69" href="#/daftar">Daftar</a></span>';
+  document.getElementById("topbar").innerHTML = '<a class="brand" href="#/"><i></i>FutsalBook</a><nav aria-label="Menu utama">' + links + "</nav>" + right;
+}
+
+/* ========= Halaman publik ========= */
+function pgBeranda() {
+  const u = me();
+  const cta = u ? (u.role === "admin" ? '<a class="btn lime" href="#/admin">Buka dashboard</a>' : '<a class="btn lime" href="#/booking">Booking sekarang</a>') : '<a class="btn lime" href="#/daftar">Daftar &amp; booking</a> <a class="btn ghost" style="color:#fff;border-color:#4d7a69" href="#/login">Masuk</a>';
+  return '<section class="hero"><span class="tag">Futsal Mustang</span><h1 style="margin-top:12px">Pesan lapangan tanpa chat panjang</h1><p>Lihat jadwal kosong, hitung harga dan DP, lalu kirim bukti bayar. Admin memverifikasi dan jadwal Anda terkunci tanpa bentrok.</p><div class="actions">' + cta + '</div></section>' +
+    '<div class="grid g3"><div class="card"><h3>1. Cek jadwal</h3><p class="muted">Lihat jam kosong tiap lapangan dan harga sesuai hari.</p><a href="#/jadwal">Cek jadwal →</a></div>' +
+    '<div class="card"><h3>2. Booking dan bayar DP</h3><p class="muted">Pilih tanggal, jam, dan durasi. DP ' + (DP_PERSEN * 100) + '% dibayar lewat transfer, unggah buktinya.</p></div>' +
+    '<div class="card"><h3>3. Tunggu konfirmasi</h3><p class="muted">Status booking tampil di riwayat sampai admin mengonfirmasi.</p></div></div>' +
+    '<h2 style="margin-top:28px">Lapangan kami</h2>' + lapCards();
+}
+function lapCards() {
+  return '<div class="grid g4">' + db.lapangan.filter(l => l.aktif).map(l =>
+    '<div class="card"><span class="tag">' + esc(l.jenis) + "</span><h3 style='margin-top:8px'>" + esc(l.nama) + '</h3><div class="price"><span>Hari biasa</span><b>' + rp(l.tarif.biasa) + '</b></div><div class="price"><span>Sabtu</span><b>' + rp(l.tarif.sabtu) + '</b></div><div class="price"><span>Minggu</span><b>' + rp(l.tarif.minggu) + '</b></div><p class="small muted">Buka ' + hh(Number(l.buka)) + " - " + hh(Number(l.tutup)) + " · per jam</p></div>").join("") + "</div>";
+}
+function pgLapangan() {
+  return "<h1>Daftar Lapangan</h1><p class='muted'>Harga per jam. Tarif hari Minggu paling tinggi karena paling ramai. Harga di sini contoh dan dapat diubah admin.</p>" + lapCards();
+}
+function pgJadwal(q) {
+  const aktif = db.lapangan.filter(l => l.aktif);
+  if (!bukaLap || !lap(bukaLap)) bukaLap = aktif[0] && aktif[0].id;
+  if (q.lap && lap(q.lap)) bukaLap = Number(q.lap);
+  if (!bukaTanggal) bukaTanggal = todayStr();
+  const l = lap(bukaLap);
+  let body = "<div class='alert info'>Belum ada lapangan aktif.</div>";
+  if (l) {
+    const slots = [];
+    for (let h = Number(l.buka); h < Number(l.tutup); h++) {
+      const st = slotState(l, bukaTanggal, h);
+      if (st === "tersedia") slots.push('<button class="slot" data-action="pilih-slot" data-h="' + h + '">' + hh(h) + "</button>");
+      else slots.push('<div class="slot x" aria-label="' + hh(h) + " " + st + '">' + hh(h) + "<small>" + ({ terisi: "Terisi", lewat: "Lewat", ditutup: "Ditutup", tutup: "Tutup" }[st] || st) + "</small></div>");
+    }
+    body = '<p><b>' + esc(l.nama) + "</b> · " + fmtDate(bukaTanggal) + " · tarif " + hariLabel(bukaTanggal).toLowerCase() + " <b>" + rp(tarifFor(l, bukaTanggal)) + "</b>/jam</p><div class='slots'>" + slots.join("") + "</div><p class='small muted'>Klik jam kosong untuk lanjut booking.</p>";
+  }
+  return "<h1>Cek Jadwal</h1><div class='card'><div class='row'><div><label for='jl'>Lapangan</label><select id='jl' data-change='jadwal-lap'>" +
+    aktif.map(x => "<option value='" + x.id + "'" + (Number(x.id) === Number(bukaLap) ? " selected" : "") + ">" + esc(x.nama) + "</option>").join("") +
+    "</select></div><div><label for='jt'>Tanggal</label><input id='jt' type='date' min='" + todayStr() + "' value='" + bukaTanggal + "' data-change='jadwal-tgl'></div></div></div><div class='card' style='margin-top:16px'>" + body + "</div>";
+}
+
+/* ========= Login / registrasi ========= */
+function pgLogin(q, daftar) {
+  const next = esc(q.next || "");
+  if (daftar) return '<div class="card" style="max-width:460px;margin:0 auto"><h2>Registrasi pelanggan</h2><form data-form="daftar"><input type="hidden" name="next" value="' + next + '">' +
+    '<label for="rn">Nama lengkap</label><input id="rn" name="nama" required maxlength="60" autocomplete="name">' +
+    '<label for="re">Email</label><input id="re" name="email" type="email" required autocomplete="email">' +
+    '<label for="rh">No. WhatsApp</label><input id="rh" name="hp" inputmode="tel" required pattern="[0-9+ \\-]{9,16}" title="9 sampai 16 digit" autocomplete="tel">' +
+    '<label for="rp">Password (min. 6 karakter)</label><input id="rp" name="password" type="password" required minlength="6" autocomplete="new-password">' +
+    '<div id="formerr"></div><div class="actions"><button class="btn">Daftar</button><a class="btn ghost" href="#/login">Sudah punya akun</a></div></form></div>';
+  return '<div class="card" style="max-width:460px;margin:0 auto"><h2>Masuk</h2><form data-form="login"><input type="hidden" name="next" value="' + next + '">' +
+    '<label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email">' +
+    '<label for="lp">Password</label><input id="lp" name="password" type="password" required autocomplete="current-password">' +
+    '<div id="formerr"></div><div class="actions"><button class="btn">Masuk</button><a class="btn ghost" href="#/daftar">Registrasi</a></div></form>' +
+    '<p class="small muted" style="margin-top:14px">Demo admin: <code>admin@futsalbook.com</code> / <code>admin123</code></p></div>';
+}
+
+/* ========= Booking pelanggan ========= */
+function stepsBar(stage) {
+  const names = [["pilih", "Pilih lapangan &amp; jadwal"], ["rincian", "Rincian &amp; formulir"], ["bayar", "Bayar DP"], ["selesai", "Menunggu verifikasi"]];
+  const idx = names.findIndex(n => n[0] === stage);
+  return '<ol class="steps">' + names.map((n, i) => '<li class="' + (i < idx ? "done" : i === idx ? "on" : "") + '">' + (i + 1) + ". " + n[1] + "</li>").join("") + "</ol>";
+}
+function pgBooking(q) {
+  const u = me();
+  if (q.bayar) {
+    const b = db.booking.find(x => Number(x.id) === Number(q.bayar) && Number(x.user_id) === Number(u.id));
+    if (b && b.status === "Menunggu Pembayaran") { if (!bk || Number(bk.bookingId) !== Number(b.id)) { bk = newBk(); bk.stage = "bayar"; bk.bookingId = b.id; } }
+    else if (b) { bk = newBk(); bk.stage = "selesai"; bk.bookingId = b.id; }
+  } else if (!bk || (q.lap || q.tgl) && bk.stage === "pilih" && !bk.touched) {
+    bk = newBk(q);
+  }
+  if (bk.stage === "pilih") return stepsBar("pilih") + bkPilih();
+  if (bk.stage === "rincian") return stepsBar("rincian") + bkRincian();
+  if (bk.stage === "bayar") return stepsBar("bayar") + bkBayar();
+  return stepsBar("selesai") + bkSelesai();
+}
+function bkPilih() {
+  const aktif = db.lapangan.filter(l => l.aktif);
+  const jenisList = [...new Set(aktif.map(l => l.jenis))];
+  const opts = aktif.filter(l => l.jenis === bk.jenis);
+  if (!opts.find(l => Number(l.id) === Number(bk.lapanganId))) bk.lapanganId = opts[0] ? opts[0].id : null;
+  const l = lap(bk.lapanganId);
+  const jam = [];
+  if (l) for (let h = Number(l.buka); h < Number(l.tutup); h++) jam.push("<option value='" + h + "'" + (Number(bk.mulai) === h ? " selected" : "") + ">" + hh(h) + "</option>");
+  const err = bk.errors.length ? "<div class='alert err' role='alert'><b>Perlu diperbaiki:</b><ul style='margin:6px 0 0 18px;padding:0'>" + bk.errors.map(e => "<li>" + esc(e) + "</li>").join("") + "</ul></div>" : "";
+  let alt = "";
+  if (bk.alt) alt = bk.alt.length ? "<div class='alert info'>Jam kosong lain di hari itu untuk " + bk.durasi + " jam: " + bk.alt.map(h => "<button type='button' class='btn sm ghost' data-action='alt-jam' data-h='" + h + "'>" + hh(h) + "</button>").join(" ") + "</div>" : "<div class='alert info'>Tidak ada jam kosong dengan durasi itu di hari tersebut. Coba tanggal atau lapangan lain.</div>";
+  const harga = l ? '<div class="card" style="background:#f3f8e6"><b>Harga ' + esc(l.nama) + "</b>" + ["biasa", "sabtu", "minggu"].map(k => '<div class="price"><span>' + ({ biasa: "Hari biasa", sabtu: "Sabtu", minggu: "Minggu" }[k]) + "</span><b>" + rp(l.tarif[k]) + "/jam</b></div>").join("") + "</div>" : "";
+  return '<div class="grid g2"><form class="card" data-form="cek" data-change="bk-field"><h2>Pilih lapangan &amp; jadwal</h2>' + err + alt +
+    '<label for="bj">Jenis lapangan</label><select id="bj" name="jenis">' + jenisList.map(j => "<option" + (j === bk.jenis ? " selected" : "") + ">" + esc(j) + "</option>").join("") + "</select>" +
+    '<label for="bl">Lapangan</label><select id="bl" name="lapanganId">' + opts.map(x => "<option value='" + x.id + "'" + (Number(x.id) === Number(bk.lapanganId) ? " selected" : "") + ">" + esc(x.nama) + "</option>").join("") + "</select>" +
+    '<div class="row"><div><label for="bt">Tanggal</label><input id="bt" name="tanggal" type="date" min="' + todayStr() + '" value="' + bk.tanggal + '" required></div>' +
+    '<div><label for="bm">Jam mulai</label><select id="bm" name="mulai" required><option value="">Pilih</option>' + jam.join("") + '</select></div>' +
+    '<div><label for="bd">Durasi</label><select id="bd" name="durasi">' + [1, 2, 3].map(d => "<option value='" + d + "'" + (Number(bk.durasi) === d ? " selected" : "") + ">" + d + " jam</option>").join("") + "</select></div></div>" +
+    '<div class="actions"><button class="btn">Periksa ketersediaan &amp; hitung harga</button></div></form>' + harga + "</div>";
+}
+function bkRincian() {
+  const l = lap(bk.lapanganId); const tot = tarifFor(l, bk.tanggal) * bk.durasi; const dp = Math.round(tot * DP_PERSEN);
+  const u = me();
+  return '<div class="grid g2"><div class="card"><h2>Rincian pembayaran</h2><div class="alert ok">Lapangan tersedia. Silakan lengkapi formulir.</div><dl class="kv"><dt>Lapangan</dt><dd>' + esc(l.nama) + " (" + esc(l.jenis) + ")</dd><dt>Tanggal</dt><dd>" + fmtDate(bk.tanggal) + "</dd><dt>Waktu</dt><dd>" + hh(bk.mulai) + " - " + hh(bk.mulai + bk.durasi) + " (" + bk.durasi + " jam)</dd><dt>Tarif</dt><dd>" + rp(tarifFor(l, bk.tanggal)) + "/jam (" + hariLabel(bk.tanggal).toLowerCase() + ")</dd><dt>Total harga</dt><dd>" + rp(tot) + "</dd><dt>DP " + (DP_PERSEN * 100) + "%</dt><dd>" + rp(dp) + "</dd><dt>Sisa</dt><dd>" + rp(tot - dp) + " dibayar di lokasi</dd></dl></div>" +
+    '<form class="card" data-form="simpan"><h2>Formulir booking</h2><label for="fn">Nama pemesan</label><input id="fn" name="nama" required maxlength="60" value="' + esc(bk.nama || u.nama) + '">' +
+    '<label for="fh">No. WhatsApp</label><input id="fh" name="hp" required inputmode="tel" pattern="[0-9+ \\-]{9,16}" value="' + esc(bk.hp || u.hp) + '">' +
+    '<label for="fc">Nama tim / catatan (opsional)</label><textarea id="fc" name="catatan" rows="3" maxlength="200">' + esc(bk.catatan) + "</textarea>" +
+    '<div class="actions"><button class="btn lime">Simpan booking</button><button type="button" class="btn ghost" data-action="bk-ulang">Ubah pilihan</button></div></form></div>';
+}
+function bkBayar() {
+  const b = db.booking.find(x => Number(x.id) === Number(bk.bookingId)); const l = lap(b.lapangan_id); const p = bayarOf(b.id);
+  const sisa = Math.max(0, Math.round((Number(b.batas_bayar) - Date.now()) / 60000));
+  return '<div class="grid g2"><div class="card"><h2>Bayar DP</h2><div class="alert ok">Booking #' + b.id + " tersimpan. Slot ditahan " + sisa + " menit lagi.</div><dl class='kv'><dt>Lapangan</dt><dd>" + esc(l.nama) + "</dd><dt>Jadwal</dt><dd>" + fmtDate(b.tanggal) + ", " + b.jam_mulai + " - " + b.jam_selesai + "</dd><dt>Total</dt><dd>" + rp(b.total) + "</dd><dt>DP dibayar</dt><dd>" + rp(p ? p.jumlah : 0) + "</dd><dt>Transfer ke</dt><dd>" + esc(REKENING) + "</dd></dl>" +
+    '<p class="small muted">Jika belum dibayar sampai batas waktu, booking dibatalkan otomatis dan slot kembali kosong.</p></div>' +
+    '<form class="card" data-form="bukti"><h2>Unggah bukti pembayaran</h2><label for="bf">Foto atau screenshot bukti transfer</label><input id="bf" name="file" type="file" accept="image/*" required data-change="bukti-prev"><div id="prev" style="margin-top:10px"></div><div id="formerr"></div><div class="actions"><button class="btn lime">Kirim bukti pembayaran</button><a class="btn ghost" href="#/riwayat">Bayar nanti</a></div></form></div>';
+}
+function bkSelesai() {
+  const b = db.booking.find(x => Number(x.id) === Number(bk.bookingId));
+  return '<div class="card" style="max-width:560px;margin:0 auto"><h2>Status booking #' + b.id + "</h2><p>" + badge(b.status) + '</p><p class="muted">' + (b.status === "Menunggu Verifikasi" ? "Bukti pembayaran sudah dikirim. Admin akan memeriksa pembayaran dan jadwal, lalu hasil konfirmasi tampil di Riwayat." : esc(b.catatan_admin || "")) + '</p><div class="actions"><a class="btn" href="#/riwayat">Lihat riwayat</a><button class="btn ghost" data-action="bk-baru">Booking lagi</button></div></div>';
+}
+
+function pgRiwayat() {
+  const u = me();
+  const list = db.booking.filter(b => Number(b.user_id) === Number(u.id)).sort((a, b) => Number(b.id) - Number(a.id));
+  if (!list.length) return "<h1>Riwayat Booking</h1><div class='card'>Belum ada booking. <a href='#/booking'>Buat booking pertama</a></div>";
+  return "<h1>Riwayat Booking</h1><div class='tw'><table><thead><tr><th>#</th><th>Lapangan</th><th>Jadwal</th><th>Total / DP</th><th>Status</th><th></th></tr></thead><tbody>" + list.map(b => {
+    const l = lap(b.lapangan_id); const p = bayarOf(b.id);
+    let act = "";
+    if (b.status === "Menunggu Pembayaran") act = "<a class='btn sm' href='#/booking?bayar=" + b.id + "'>Bayar DP</a> <button class='btn sm red' data-action='batal' data-id='" + b.id + "'>Batalkan</button>";
+    return "<tr><td>" + b.id + "</td><td>" + esc(l ? l.nama : "-") + "</td><td>" + fmtDate(b.tanggal) + "<br>" + b.jam_mulai + " - " + b.jam_selesai + "</td><td>" + rp(b.total) + "<br><span class='small muted'>DP " + rp(p ? p.jumlah : 0) + "</span></td><td>" + badge(b.status) + (b.catatan_admin ? "<div class='small muted'>" + esc(b.catatan_admin) + "</div>" : "") + "</td><td>" + act + "</td></tr>";
+  }).join("") + "</tbody></table></div>";
+}
+
+/* ========= Admin ========= */
+function pgAdminHome() {
+  const c = s => db.booking.filter(b => b.status === s).length;
+  const bulanIni = todayStr().slice(0, 7);
+  const pend = db.booking.filter(b => b.status === "Terkonfirmasi" && b.tanggal.startsWith(bulanIni)).reduce((s, b) => s + Number(b.total), 0);
+  const m = (n, t, h) => "<a href='" + h + "' class='card stat' style='text-decoration:none'><b>" + n + "</b><span>" + t + "</span></a>";
+  return "<h1>Dashboard Admin</h1><div class='grid g4'>" + m(c("Menunggu Verifikasi"), "Menunggu verifikasi", "#/admin/booking") + m(c("Terkonfirmasi"), "Terkonfirmasi", "#/admin/booking") + m(db.lapangan.length, "Lapangan", "#/admin/lapangan") + m(rp(pend), "Nilai sewa terkonfirmasi bulan ini", "#/admin/laporan") + "</div>" +
+    "<div class='card' style='margin-top:16px'><h3>Menu</h3><div class='actions'><a class='btn' href='#/admin/lapangan'>Kelola lapangan</a><a class='btn' href='#/admin/harga'>Kelola harga</a><a class='btn' href='#/admin/jadwal'>Kelola jadwal</a><a class='btn lime' href='#/admin/booking'>Daftar booking</a><a class='btn ghost' href='#/admin/laporan'>Laporan booking</a></div></div>";
+}
+function pgAdminLapangan() {
+  return "<h1>Kelola Data Lapangan</h1><div class='tw'><table><thead><tr><th>Nama</th><th>Jenis</th><th>Aktif</th><th></th></tr></thead><tbody>" + db.lapangan.map(l =>
+    "<tr data-id='" + l.id + "'><td><input data-f='nama' value='" + esc(l.nama) + "' aria-label='Nama lapangan'></td><td><select data-f='jenis' aria-label='Jenis'>" + ["Futsal", "Mini Soccer"].map(j => "<option" + (j === l.jenis ? " selected" : "") + ">" + j + "</option>").join("") + "</select></td><td><select data-f='aktif' aria-label='Aktif'><option value='1'" + (l.aktif ? " selected" : "") + ">Aktif</option><option value='0'" + (!l.aktif ? " selected" : "") + ">Nonaktif</option></select></td><td><button class='btn sm' data-action='lap-simpan' data-id='" + l.id + "'>Simpan</button> <button class='btn sm red' data-action='lap-hapus' data-id='" + l.id + "'>Hapus</button></td></tr>").join("") + "</tbody></table></div>" +
+    "<form class='card' data-form='lap-baru' style='margin-top:16px'><h3>Tambah lapangan</h3><div class='row'><div><label for='ln'>Nama</label><input id='ln' name='nama' required maxlength='40'></div><div><label for='lj'>Jenis</label><select id='lj' name='jenis'><option>Futsal</option><option>Mini Soccer</option></select></div></div><div class='actions'><button class='btn'>Tambah</button></div></form>";
+}
+function pgAdminHarga() {
+  return "<h1>Kelola Harga Lapangan</h1><p class='muted'>Harga per jam. Nilai awal adalah contoh; sesuaikan dengan tarif Futsal Mustang.</p><div class='tw'><table><thead><tr><th>Lapangan</th><th>Hari biasa</th><th>Sabtu</th><th>Minggu</th><th></th></tr></thead><tbody>" + db.lapangan.map(l =>
+    "<tr data-id='" + l.id + "'><td>" + esc(l.nama) + "</td>" + ["biasa", "sabtu", "minggu"].map(k => "<td><input type='number' min='0' step='5000' data-f='" + k + "' value='" + l.tarif[k] + "' aria-label='Harga " + k + " " + esc(l.nama) + "'></td>").join("") + "<td><button class='btn sm' data-action='harga-simpan' data-id='" + l.id + "'>Simpan</button></td></tr>").join("") + "</tbody></table></div>";
+}
+function pgAdminJadwal() {
+  const opt = (sel, from, to) => { let o = ""; for (let h = from; h <= to; h++) o += "<option value='" + h + "'" + (h === Number(sel) ? " selected" : "") + ">" + hh(h) + "</option>"; return o; };
+  const bl = db.blokir.slice().sort((a, b) => a.tanggal.localeCompare(b.tanggal));
+  return "<h1>Kelola Jadwal Lapangan</h1><h3>Jam operasional</h3><div class='tw'><table><thead><tr><th>Lapangan</th><th>Buka</th><th>Tutup</th><th></th></tr></thead><tbody>" + db.lapangan.map(l =>
+    "<tr data-id='" + l.id + "'><td>" + esc(l.nama) + "</td><td><select data-f='buka'>" + opt(l.buka, 0, 22) + "</select></td><td><select data-f='tutup'>" + opt(l.tutup, 1, 24) + "</select></td><td><button class='btn sm' data-action='jam-simpan' data-id='" + l.id + "'>Simpan</button></td></tr>").join("") + "</tbody></table></div>" +
+    "<form class='card' data-form='blokir' style='margin-top:16px'><h3>Tutup jadwal (perawatan, turnamen, libur)</h3><div class='row'><div><label for='kl'>Lapangan</label><select id='kl' name='lap'>" + db.lapangan.map(l => "<option value='" + l.id + "'>" + esc(l.nama) + "</option>").join("") + "</select></div><div><label for='kt'>Tanggal</label><input id='kt' type='date' name='tgl' required value='" + todayStr() + "'></div><div><label for='km'>Mulai</label><select id='km' name='mulai'>" + opt(8, 0, 23) + "</select></div><div><label for='ks'>Selesai</label><select id='ks' name='selesai'>" + opt(23, 1, 24) + "</select></div></div><label for='kk'>Keterangan</label><input id='kk' name='ket' maxlength='80'><div id='formerr'></div><div class='actions'><button class='btn'>Tutup jadwal</button></div></form>" +
+    (bl.length ? "<h3 style='margin-top:18px'>Jadwal yang ditutup</h3><div class='tw'><table><thead><tr><th>Lapangan</th><th>Tanggal</th><th>Jam</th><th>Keterangan</th><th></th></tr></thead><tbody>" + bl.map(k => "<tr><td>" + esc(lap(k.lapangan_id)?.nama || "-") + "</td><td>" + fmtDate(k.tanggal) + "</td><td>" + k.mulai + " - " + k.selesai + "</td><td>" + esc(k.ket) + "</td><td><button class='btn sm red' data-action='blokir-hapus' data-id='" + k.id + "'>Buka lagi</button></td></tr>").join("") + "</tbody></table></div>" : "");
+}
+function pgAdminBooking() {
+  const sts = ["Semua", "Menunggu Pembayaran", "Menunggu Verifikasi", "Terkonfirmasi", "Ditolak", "Dibatalkan"];
+  const list = db.booking.filter(b => filterStatus === "Semua" || b.status === filterStatus).sort((a, b) => Number(b.id) - Number(a.id));
+  return "<h1>Daftar Booking</h1><div class='card noprint'><label for='fs' style='margin-top:0'>Filter status</label><select id='fs' data-change='filter-status' style='max-width:260px'>" + sts.map(s => "<option" + (s === filterStatus ? " selected" : "") + ">" + s + "</option>").join("") + "</select></div><div class='tw' style='margin-top:12px'><table><thead><tr><th>#</th><th>Pelanggan</th><th>Lapangan</th><th>Jadwal</th><th>Total / DP</th><th>Status</th><th></th></tr></thead><tbody>" + (list.length ? list.map(b => {
+    const l = lap(b.lapangan_id); const p = bayarOf(b.id);
+    return "<tr><td>" + b.id + "</td><td>" + esc(b.nama) + "<br><span class='small muted'>" + esc(b.hp) + "</span></td><td>" + esc(l ? l.nama : "-") + "</td><td>" + fmtDate(b.tanggal) + "<br>" + b.jam_mulai + " - " + b.jam_selesai + "</td><td>" + rp(b.total) + "<br><span class='small muted'>DP " + rp(p ? p.jumlah : 0) + "</span></td><td>" + badge(b.status) + "</td><td><button class='btn sm' data-action='detail' data-id='" + b.id + "'>Periksa</button></td></tr>";
+  }).join("") : "<tr><td colspan='7' class='muted'>Tidak ada booking.</td></tr>") + "</tbody></table></div>";
+}
+function pgAdminLaporan() {
+  if (!bulan) bulan = todayStr().slice(0, 7);
+  const list = db.booking.filter(b => b.status === "Terkonfirmasi" && b.tanggal.startsWith(bulan)).sort((a, b) => a.tanggal.localeCompare(b.tanggal) || a.jam_mulai.localeCompare(b.jam_mulai));
+  const total = list.reduce((s, b) => s + Number(b.total), 0);
+  const dp = list.reduce((s, b) => s + Number(bayarOf(b.id)?.jumlah || 0), 0);
+  const per = db.lapangan.map(l => { const x = list.filter(b => Number(b.lapangan_id) === Number(l.id)); return { l, n: x.length, jam: x.reduce((s, b) => s + Number(b.durasi), 0), tot: x.reduce((s, b) => s + Number(b.total), 0) }; });
+  return "<h1>Laporan Booking</h1><div class='card noprint'><div class='row'><div><label for='bn' style='margin-top:0'>Bulan</label><input id='bn' type='month' value='" + bulan + "' data-change='bulan'></div><div style='align-self:end'><button class='btn' data-action='cetak'>Cetak laporan</button></div></div></div>" +
+    "<div class='grid g3' style='margin:16px 0'><div class='card stat'><b>" + list.length + "</b><span>Booking terkonfirmasi</span></div><div class='card stat'><b>" + rp(total) + "</b><span>Total nilai sewa</span></div><div class='card stat'><b>" + rp(dp) + "</b><span>DP diterima (sisa " + rp(total - dp) + " dibayar di lokasi)</span></div></div>" +
+    "<h3>Per lapangan</h3><div class='tw'><table><thead><tr><th>Lapangan</th><th>Booking</th><th>Jam sewa</th><th>Nilai sewa</th></tr></thead><tbody>" + per.map(p => "<tr><td>" + esc(p.l.nama) + "</td><td>" + p.n + "</td><td>" + p.jam + "</td><td>" + rp(p.tot) + "</td></tr>").join("") + "</tbody></table></div>" +
+    "<h3 style='margin-top:18px'>Rincian</h3><div class='tw'><table><thead><tr><th>Tanggal</th><th>Jam</th><th>Lapangan</th><th>Pelanggan</th><th>Total</th></tr></thead><tbody>" + (list.length ? list.map(b => "<tr><td>" + fmtDate(b.tanggal) + "</td><td>" + b.jam_mulai + " - " + b.jam_selesai + "</td><td>" + esc(lap(b.lapangan_id)?.nama || "-") + "</td><td>" + esc(b.nama) + "</td><td>" + rp(b.total) + "</td></tr>").join("") : "<tr><td colspan='5' class='muted'>Belum ada booking terkonfirmasi di bulan ini.</td></tr>") + "</tbody></table></div>";
+}
+
+/* ========= Modal verifikasi admin ========= */
+function renderModal() {
+  const root = document.getElementById("modal-root");
+  if (!adminModal) { root.innerHTML = ""; return; }
+  const b = db.booking.find(x => Number(x.id) === Number(adminModal));
+  if (!b) { root.innerHTML = ""; return; }
+  const l = lap(b.lapangan_id); const p = bayarOf(b.id); const u = user(b.user_id);
+  const bukti = p && p.bukti ? "<img class='proof' src='" + p.bukti + "' alt='Bukti pembayaran DP booking " + b.id + "'>" : "<p class='muted'>Belum ada bukti pembayaran.</p>";
+  const bisa = b.status === "Menunggu Verifikasi";
+  root.innerHTML = "<div class='overlay' data-action='tutup-modal'><div class='modal' role='dialog' aria-modal='true' aria-label='Detail booking'><h2>Booking #" + b.id + " " + badge(b.status) + "</h2><dl class='kv'><dt>Pemesan</dt><dd>" + esc(b.nama) + " (" + esc(u ? u.email : "-") + ")</dd><dt>WhatsApp</dt><dd>" + esc(b.hp) + "</dd><dt>Lapangan</dt><dd>" + esc(l ? l.nama : "-") + "</dd><dt>Jadwal</dt><dd>" + fmtDate(b.tanggal) + ", " + b.jam_mulai + " - " + b.jam_selesai + "</dd><dt>Total</dt><dd>" + rp(b.total) + "</dd><dt>DP</dt><dd>" + rp(p ? p.jumlah : 0) + "</dd><dt>Catatan</dt><dd>" + esc(b.catatan || "-") + "</dd></dl><h3 style='margin-top:14px'>Bukti pembayaran DP</h3>" + bukti +
+    (bisa ? "<label for='alasan'>Alasan (wajib jika ditolak)</label><input id='alasan' maxlength='120' placeholder='contoh: nominal tidak sesuai'><div id='formerr'></div><div class='actions'><button class='btn lime' data-action='konfirmasi' data-id='" + b.id + "'>Pembayaran valid, konfirmasi</button><button class='btn red' data-action='tolak' data-id='" + b.id + "'>Tolak / minta perbaikan</button><button class='btn ghost' data-action='tutup-modal-btn'>Tutup</button></div>" : "<div class='actions'><button class='btn ghost' data-action='tutup-modal-btn'>Tutup</button></div>") + "</div></div>";
+}
+
+/* ========= Aksi ========= */
+function readBkForm(form) {
+  const f = new FormData(form);
+  bk.jenis = f.get("jenis"); bk.lapanganId = Number(f.get("lapanganId")); bk.tanggal = f.get("tanggal") || bk.tanggal;
+  bk.mulai = f.get("mulai") === "" || f.get("mulai") == null ? null : Number(f.get("mulai")); bk.durasi = Number(f.get("durasi")) || 1; bk.touched = true;
+}
+function showErr(msg) { const e = document.getElementById("formerr"); if (e) e.innerHTML = "<div class='alert err' role='alert'>" + esc(msg) + "</div>"; }
+function nextPath(n) { return n ? decodeURIComponent(n) : "/"; }
+
+const actions = {
+  logout() { db.session = null; setSavedSession(null); bk = null; go("/"); render(); toast("Anda sudah keluar."); },
+  async reset() {
+    if (confirm("Muat ulang data terbaru langsung dari database MySQL server?")) {
+      bk = null;
+      await init();
+      go("/");
+      render();
+      toast("Data disinkronkan dari server.");
+    }
+  },
+  "pilih-slot"(t) { go("/booking?lap=" + bukaLap + "&tgl=" + bukaTanggal + "&jam=" + t.dataset.h); if (me()) { bk = newBk({ lap: bukaLap, tgl: bukaTanggal, jam: t.dataset.h }); render(); } },
+  "alt-jam"(t) { bk.mulai = Number(t.dataset.h); bk.alt = null; bk.errors = []; render(); },
+  "bk-ulang"() { bk.stage = "pilih"; render(); },
+  "bk-baru"() { bk = newBk(); render(); go("/booking"); },
+  async batal(t) {
+    const b = db.booking.find(x => Number(x.id) === Number(t.dataset.id));
+    if (b && confirm("Batalkan booking #" + b.id + "?")) {
+      b.status = "Dibatalkan";
+      b.catatan_admin = "Dibatalkan oleh pelanggan";
+      await persist();
+      render();
+      toast("Booking dibatalkan, slot kembali kosong.");
+    }
+  },
+  async "lap-simpan"(t) {
+    const tr = t.closest("tr"); const l = lap(t.dataset.id); const nama = tr.querySelector("[data-f=nama]").value.trim();
+    if (!nama) return toast("Nama lapangan wajib diisi.");
+    l.nama = nama; l.jenis = tr.querySelector("[data-f=jenis]").value; l.aktif = tr.querySelector("[data-f=aktif]").value === "1";
+    await persist(); render(); toast("Data lapangan disimpan.");
+  },
+  async "lap-hapus"(t) {
+    const id = Number(t.dataset.id);
+    if (db.booking.some(b => Number(b.lapangan_id) === id)) return toast("Lapangan sudah punya booking. Nonaktifkan saja, jangan dihapus.");
+    if (confirm("Hapus lapangan ini?")) {
+      db.lapangan = db.lapangan.filter(l => Number(l.id) !== id);
+      db.blokir = db.blokir.filter(k => Number(k.lapangan_id) !== id);
+      await persist(); render(); toast("Lapangan dihapus.");
+    }
+  },
+  async "harga-simpan"(t) {
+    const tr = t.closest("tr"); const l = lap(t.dataset.id); const v = {};
+    for (const k of ["biasa", "sabtu", "minggu"]) { v[k] = Number(tr.querySelector("[data-f=" + k + "]").value); if (!(v[k] >= 0)) return toast("Harga harus berupa angka."); }
+    l.tarif = v; await persist(); toast("Harga " + l.nama + " disimpan.");
+  },
+  async "jam-simpan"(t) {
+    const tr = t.closest("tr"); const l = lap(t.dataset.id); const bu = Number(tr.querySelector("[data-f=buka]").value), tu = Number(tr.querySelector("[data-f=tutup]").value);
+    if (tu <= bu) return toast("Jam tutup harus setelah jam buka.");
+    l.buka = bu; l.tutup = tu; await persist(); toast("Jam operasional disimpan.");
+  },
+  async "blokir-hapus"(t) {
+    db.blokir = db.blokir.filter(k => Number(k.id) !== Number(t.dataset.id));
+    await persist(); render(); toast("Jadwal dibuka kembali.");
+  },
+  detail(t) { adminModal = Number(t.dataset.id); renderModal(); },
+  "tutup-modal"(t, e) { if (e.target === t) { adminModal = null; renderModal(); } },
+  "tutup-modal-btn"() { adminModal = null; renderModal(); },
+  async konfirmasi(t) {
+    const b = db.booking.find(x => Number(x.id) === Number(t.dataset.id)); const l = lap(b.lapangan_id); const p = bayarOf(b.id);
+    if (!p || !p.bukti) return showErr("Bukti pembayaran belum ada.");
+    if (!rangeFree(l, b.tanggal, hnum(b.jam_mulai), b.durasi, b.id, true)) return showErr("Jadwal tidak lagi tersedia (bentrok dengan booking lain atau jadwal ditutup). Tolak booking dan minta pelanggan memilih ulang.");
+    b.status = "Terkonfirmasi"; b.catatan_admin = "Pembayaran DP valid. Sampai jumpa di lapangan."; p.status = "Valid";
+    await persist(); adminModal = null; render(); toast("Booking dikonfirmasi.");
+  },
+  async tolak(t) {
+    const alasan = document.getElementById("alasan").value.trim();
+    if (!alasan) return showErr("Isi alasan penolakan.");
+    const b = db.booking.find(x => Number(x.id) === Number(t.dataset.id)); const p = bayarOf(b.id);
+    b.status = "Ditolak"; b.catatan_admin = alasan; if (p) p.status = "Ditolak";
+    await persist(); adminModal = null; render(); toast("Booking ditolak, slot dibuka kembali.");
+  },
+  cetak() { window.print(); }
+};
+
+const changes = {
+  "jadwal-lap"(t) { bukaLap = Number(t.value); render(); },
+  "jadwal-tgl"(t) { if (t.value) { bukaTanggal = t.value < todayStr() ? todayStr() : t.value; render(); } },
+  "bk-field"(t) { const form = t.closest("form"); readBkForm(form); bk.errors = []; bk.alt = null; render(); },
+  "filter-status"(t) { filterStatus = t.value; render(); },
+  bulan(t) { if (t.value) { bulan = t.value; render(); } },
+  "bukti-prev"(t) {
+    const f = t.files[0]; const box = document.getElementById("prev"); if (!f) { box.innerHTML = ""; return; }
+    resizeImage(f).then(url => { box.innerHTML = "<img class='proof' src='" + url + "' alt='Pratinjau bukti pembayaran'>"; t.dataset.url = url; }).catch(() => showErr("File bukan gambar yang valid."));
+  }
+};
+
+function resizeImage(file) {
+  return new Promise((res, rej) => {
+    if (!file.type.startsWith("image/")) return rej();
+    const fr = new FileReader();
+    fr.onerror = rej;
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = rej;
+      img.onload = () => {
+        const max = 800; const s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL("image/jpeg", 0.7));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+const forms = {
+  async daftar(f) {
+    const d = Object.fromEntries(new FormData(f)); const email = d.email.trim().toLowerCase();
+    if (db.users.some(u => u.email.toLowerCase() === email)) return showErr("Email sudah terdaftar. Silakan masuk.");
+    const id = db.seq.user++;
+    db.users.push({ id, nama: d.nama.trim(), email, hp: d.hp.trim(), password: await hashPw(email, d.password), role: "pelanggan" });
+    db.session = id;
+    await persist(); go(nextPath(d.next)); render(); toast("Registrasi berhasil. Selamat datang!");
+  },
+  async login(f) {
+    const d = Object.fromEntries(new FormData(f)); const email = d.email.trim().toLowerCase();
+    const u = db.users.find(x => x.email.toLowerCase() === email);
+    if (!u || u.password !== await hashPw(email, d.password)) return showErr("Email atau password salah.");
+    db.session = u.id;
+    await persist(); go(u.role === "admin" && !d.next ? "/admin" : nextPath(d.next)); render(); toast("Selamat datang, " + u.nama + ".");
+  },
+  cek(f) {
+    readBkForm(f); bk.alt = null;
+    const errs = cekAturan(bk);
+    if (errs.length) { bk.errors = errs; return render(); }
+    const l = lap(bk.lapanganId);
+    if (!rangeFree(l, bk.tanggal, bk.mulai, bk.durasi)) { bk.errors = ["Lapangan tidak tersedia pada jam tersebut."]; bk.alt = freeStarts(l, bk.tanggal, bk.durasi); return render(); }
+    bk.errors = []; bk.stage = "rincian"; render();
+  },
+  async simpan(f) {
+    const d = Object.fromEntries(new FormData(f)); bk.nama = d.nama.trim(); bk.hp = d.hp.trim(); bk.catatan = d.catatan.trim();
+    const l = lap(bk.lapanganId);
+    const errs = cekAturan(bk);
+    if (errs.length || !rangeFree(l, bk.tanggal, bk.mulai, bk.durasi)) { bk.stage = "pilih"; bk.errors = errs.length ? errs : ["Jadwal baru saja terisi oleh pemesan lain. Pilih jam lain."]; bk.alt = freeStarts(l, bk.tanggal, bk.durasi); return render(); }
+    const total = tarifFor(l, bk.tanggal) * bk.durasi; const id = db.seq.booking++;
+    db.booking.push({ id, user_id: me().id, lapangan_id: l.id, tanggal: bk.tanggal, jam_mulai: hh(bk.mulai), jam_selesai: hh(bk.mulai + bk.durasi), durasi: bk.durasi, total, nama: bk.nama, hp: bk.hp, catatan: bk.catatan, status: "Menunggu Pembayaran", batas_bayar: Date.now() + HOLD_MENIT * 60000, dibuat: Date.now() });
+    db.pembayaran.push({ id: db.seq.bayar++, booking_id: id, jumlah: Math.round(total * DP_PERSEN), status: "Belum dibayar", bukti: null });
+    await persist(); bk.bookingId = id; bk.stage = "bayar"; render();
+  },
+  async bukti(f) {
+    const inp = f.querySelector("[name=file]"); const url = inp.dataset.url;
+    if (!url) return showErr("Pilih gambar bukti pembayaran terlebih dahulu.");
+    const b = db.booking.find(x => Number(x.id) === Number(bk.bookingId)); const p = bayarOf(b.id);
+    if (b.status !== "Menunggu Pembayaran") return showErr("Booking ini sudah tidak menunggu pembayaran.");
+    p.bukti = url; p.status = "Menunggu verifikasi"; b.status = "Menunggu Verifikasi";
+    await persist(); bk.stage = "selesai"; render(); toast("Bukti terkirim. Menunggu verifikasi admin.");
+  },
+  async "lap-baru"(f) {
+    const d = Object.fromEntries(new FormData(f)); const j = d.jenis;
+    const tarif = j === "Futsal" ? { biasa: 100000, sabtu: 120000, minggu: 150000 } : { biasa: 150000, sabtu: 180000, minggu: 220000 };
+    db.lapangan.push({ id: db.seq.lap++, nama: d.nama.trim(), jenis: j, aktif: true, buka: 8, tutup: 23, tarif });
+    await persist(); render(); toast("Lapangan ditambahkan. Atur harganya di menu Harga.");
+  },
+  async blokir(f) {
+    const d = Object.fromEntries(new FormData(f)); const m = Number(d.mulai), s = Number(d.selesai);
+    if (s <= m) return showErr("Jam selesai harus setelah jam mulai.");
+    db.blokir.push({ id: db.seq.blokir++, lapangan_id: Number(d.lap), tanggal: d.tgl, mulai: hh(m), selesai: hh(s), ket: d.ket.trim() });
+    await persist(); render(); toast("Jadwal ditutup.");
+  }
+};
+
+document.addEventListener("click", e => { const t = e.target.closest("[data-action]"); if (t && actions[t.dataset.action]) actions[t.dataset.action](t, e); });
+document.addEventListener("submit", e => { const f = e.target.closest("form[data-form]"); if (f) { e.preventDefault(); forms[f.dataset.form] && forms[f.dataset.form](f); } });
+document.addEventListener("change", e => { const t = e.target.closest("[data-change]"); if (t && changes[t.dataset.change]) changes[t.dataset.change](t); });
+window.addEventListener("hashchange", () => { if (route().path !== "/booking") { adminModal = adminModal; } render(); window.scrollTo(0, 0); });
+
+init().then(render);
+setInterval(() => {
+  if (!db || !Array.isArray(db.booking)) return;
+  const before = db.booking.filter(b => b.status === "Dibatalkan").length;
+  expireHolds();
+  if (db.booking.filter(b => b.status === "Dibatalkan").length !== before) render();
+}, 30000);
+</script>
+</body>
+</html>
